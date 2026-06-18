@@ -1,0 +1,221 @@
+:root {
+  --bg-color: #0f172a;       
+  --card-bg: #1e293b;        
+  --input-bg: #334155;       
+  --text-main: #f8fafc;      
+  --text-muted: #cbd5e1;     
+  --accent: #3b82f6;         
+  --accent-hover: #2563eb;   
+  --danger: #ef4444;         
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  font-weight: 800;
+  background: -webkit-linear-gradient(45deg, #60a5fa, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+}
+
+.recipe-wrapper {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px 40px 20px;
+}
+
+.recipe {
+  width: 100%;
+  display: flex;
+  background-color: var(--card-bg);
+  flex-direction: column;
+  
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+
+}
+
+.ingredients {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ingredient {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+
+.ingredient input {
+  flex-grow: 1;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-color: var(--input-bg);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.ingredient input:focus {
+  border-color: var(--accent);
+  background-color: #1e293b;
+}
+
+.remove-btn ,.add-btn{
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.remove-btn:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+.remove-btn svg {
+  stroke: var(--danger);
+  width: 24px;
+  height: 24px;
+}
+
+.add-btn {
+  margin-top: 15px;
+  background-color: rgba(59, 130, 246, 0.1);
+  padding: 12px;
+  border: 2px dashed var(--accent);
+}
+
+.add-btn:hover {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+.add-btn svg {
+  stroke: var(--accent);
+  width: 24px;
+  height: 24px;
+}
+
+
+
+.generate {
+  margin-top: 20px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.4);
+}
+
+.generate:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.generate:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  width: 22px;
+  height: 22px;
+}
+
+.opacity-25 { opacity: 0.25; }
+.opacity-75 { opacity: 0.75; }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.display {
+  width: 100%;
+  margin-top: 30px;
+  padding: 30px;
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+}
+
+
+.display h2 {
+  text-align: center;
+  margin-top: 0;
+  color: var(--text-main);
+  font-size: 1.8rem;
+}
+
+.display h3 {
+  border-bottom: 1px solid var(--input-bg);
+  padding-bottom: 8px;
+  margin-top: 25px;
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+
+.display p, .display li {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.display ul {
+  list-style-type: disc;
+}
+
+.display ol {
+  list-style-type: decimal;
+}
+
+.display li {
+  padding-left: 5px;
+}
